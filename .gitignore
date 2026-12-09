@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.output/
+.vercel/
+.nitro/
+
+# Caches
+.tanstack/
+.cache/
+.vite/
+*.tsbuildinfo
+
+# Builder-internal (grok.com app builder)
+.grok/
+.node_modules.lock
+.project_id
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
