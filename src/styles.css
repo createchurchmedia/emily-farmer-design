@@ -30,6 +30,12 @@
     line-height: 1.5;
   }
 
+  html.menu-open,
+  html.menu-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -72,6 +78,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   text-align: center;
 }
 
@@ -84,7 +93,7 @@
 
 .wordmark__role {
   margin-top: 0.15rem;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.2;
 }
 
@@ -169,6 +178,16 @@
   font-weight: 400;
 }
 
+.fullscreen-menu nav a,
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+}
+
 .fullscreen-menu a.active,
 .site-nav a.active {
   text-decoration: underline;
@@ -189,12 +208,13 @@
 
 .filters button {
   min-height: 44px;
-  padding: 0.35rem 0;
+  min-width: 44px;
+  padding: 0 0.75rem;
   border: 0;
   background: transparent;
   color: var(--color-ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 0.02em;
 }
 
@@ -237,17 +257,17 @@
 
 .work-card h2 {
   margin: 0.85rem 0 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 22px;
+  line-height: 1.4;
   letter-spacing: 0.36px;
 }
 
 .work-card p {
   margin: 0;
   max-width: 38rem;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 1.4;
   letter-spacing: 0.2px;
 }
 
@@ -304,9 +324,12 @@
 .case__pager a {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.2rem;
+  min-width: 44px;
+  min-height: 44px;
   max-width: 46%;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .case__pager a:last-child {
@@ -315,7 +338,7 @@
 }
 
 .case__pager span {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--color-mute);
 }
 
@@ -323,6 +346,14 @@
 .site-footer a:hover,
 .info a:hover {
   color: var(--color-hover);
+}
+
+.site-footer a,
+.info a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .missing {
@@ -388,7 +419,7 @@
 
 @media (min-width: 768px) {
   .site-header {
-    height: 72px;
+    height: 88px;
     padding: 0 2rem;
   }
 
@@ -420,6 +451,19 @@
     row-gap: 3rem;
   }
 
+  .work-card__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 5;
+  }
+
+  .work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   .case__copy {
     grid-template-columns: 1fr 2fr;
     gap: 2rem;
@@ -434,7 +478,7 @@
   .site-footer {
     flex-direction: row;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     padding-left: 2rem;
     padding-right: 2rem;
   }
