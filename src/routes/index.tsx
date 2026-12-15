@@ -39,6 +39,9 @@ function AboutPage() {
                 Emily Farmer
               </span>
             </h2>
+            <div className="mt-8 max-w-lg text-xl leading-8 text-neutral-600">
+              <p>[BIO PLACEHOLDER: Emily will write this. Replace this paragraph with her bio.]</p>
+            </div>
           </FadeIn>
           <FadeIn scaleIn className="mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto lg:justify-self-end">
             <img
