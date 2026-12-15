@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/container";
 
@@ -93,13 +94,14 @@ export function HeroMosaicBackground() {
 export function Hero({
   eyebrow,
   title,
-  tagline,
   lead,
+  showIntro = false,
 }: {
   eyebrow: string;
   title: string;
-  tagline?: string;
   lead: string;
+  /** Adds the round photo beside the lead, with the contact and portfolio buttons below. */
+  showIntro?: boolean;
 }) {
   return (
     <div className="relative isolate overflow-hidden">
@@ -119,8 +121,44 @@ export function Hero({
           >
             {title}
           </h1>
-          {tagline ? <p className={cn("mt-6 max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{tagline}</p> : null}
-          <p className={cn(tagline ? "mt-4" : "mt-6", "max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{lead}</p>
+          {showIntro ? (
+            <>
+              <div className="mt-6 flex max-w-2xl items-center gap-4">
+                <img
+                  src="/about/emily-farmer.webp"
+                  alt="Emily Farmer, graphic designer"
+                  width={72}
+                  height={72}
+                  className="inline-block h-[72px] w-[72px] shrink-0 rounded-full object-cover ring-1 ring-neutral-900/10"
+                />
+                <p className={cn("max-w-lg text-xl text-neutral-600", HERO_GLOW)}>{lead}</p>
+              </div>
+              <div className="pointer-events-auto mt-10 flex flex-wrap items-center gap-6">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center justify-center gap-1.5 rounded-md bg-[#eedd47] px-6 py-3 text-sm font-semibold text-neutral-950 shadow-sm transition hover:bg-[#e3cf2a] focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none"
+                >
+                  <span>Talk to Emily</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </Link>
+                <Link
+                  to="/portfolio"
+                  className={cn(
+                    "group relative isolate inline-flex items-center text-base font-medium text-neutral-950 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950",
+                    HERO_GLOW,
+                  )}
+                >
+                  <span className="underline decoration-neutral-400 decoration-dashed underline-offset-4 transition-colors group-hover:decoration-[#eedd47]">
+                    See the work
+                  </span>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <p className={cn("mt-6 max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{lead}</p>
+          )}
         </div>
         <div className="mt-12 grid grid-cols-2 gap-3 md:hidden">
           {TILES.slice(0, 6).map((src, i) => (
