@@ -143,8 +143,8 @@ export function Shell({ children }: { children: ReactNode }) {
               aria-label="Emily Farmer home"
               className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
             >
-              <Logo className="block h-10 w-auto text-neutral-950 md:h-12" />
-              <span className="mt-1 block text-xs text-neutral-600 normal-case">Graphic Designer</span>
+              <Logo className="block h-[41.75px] w-auto text-neutral-950 md:h-[50px]" />
+              <span className="mt-1.5 block text-xs tracking-wide text-neutral-600 uppercase">Graphic Designer</span>
             </Link>
             <nav aria-label="Primary" className="flex flex-wrap items-center justify-end">
               {siteNav.map((item) => (

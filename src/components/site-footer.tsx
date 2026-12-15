@@ -21,7 +21,7 @@ export function SiteFooter() {
     <Container as="footer" className="mt-24 w-full pb-12 sm:mt-32 lg:mt-40">
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-3">
         <div>
-          <Logo className="block h-12 w-auto text-neutral-950" />
+          <Logo className="block h-[50px] w-auto text-neutral-950" />
           <p className="mt-6 max-w-sm font-sans text-base font-normal leading-relaxed text-[#525252]">
             Experienced, professional graphic designer based in Indianapolis, Indiana.
           </p>
