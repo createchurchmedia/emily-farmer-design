@@ -40,8 +40,22 @@ function AboutPage() {
                 Emily Farmer
               </span>
             </h2>
-            <div className="mt-8 max-w-lg text-xl leading-8 text-neutral-600">
-              <p>[BIO PLACEHOLDER: Emily will write this. Replace this paragraph with her bio.]</p>
+            <div className="mt-8 max-w-lg space-y-5 text-lg leading-8 text-neutral-600">
+              <p>
+                Hi, I'm Emily Farmer, a graphic designer based in Indianapolis, Indiana.
+              </p>
+              <p>
+                I've been a professional graphic designer for 15 years. I have a bachelor's degree in graphic design from Huntington University, and I've worked for print shops and nonprofit organizations. For the past 10 years I've run my own design company.
+              </p>
+              <p>
+                I have extensive experience with the Adobe Creative Suite, and with branding, print design, social media and digital design on all platforms. I'm comfortable with customer service, taking direction from creative directors, and leading creative departments. As a creative arts director for a 2,000-member nonprofit, I led a department of more than 20 employees and interns.
+              </p>
+              <p>
+                I'm organized, reliable, self-motivated and creative, and I work well as part of a team or on my own.
+              </p>
+              <p>
+                I love helping people turn their ideas into designs they're proud to share.
+              </p>
             </div>
           </FadeIn>
           <FadeIn scaleIn className="mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto lg:justify-self-end">
