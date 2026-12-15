@@ -1,69 +1,163 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Container } from "@/components/container";
+import { Logo } from "@/components/logo";
+import { MarkerSwipe } from "@/components/marker-swipe";
+import { SiteFooter } from "@/components/site-footer";
+import { cn } from "@/lib/cn";
+import { siteNav, type SiteNavItem } from "@/lib/site-nav";
 
-const EMAIL = "emilyfarmer808@gmail.com";
-
-export function Shell({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+function HashScroller() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const hash = useRouterState({ select: (state) => state.location.hash });
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const id = hash.replace(/^#/, "");
+    if (!id) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frames = 0;
+    let raf = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        return;
+      }
+      if (frames++ < 30) raf = requestAnimationFrame(tryScroll);
     };
-    document.addEventListener("keydown", onKey);
-    document.documentElement.classList.add("menu-open");
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.documentElement.classList.remove("menu-open");
-    };
-  }, [open]);
+    raf = requestAnimationFrame(tryScroll);
+    return () => cancelAnimationFrame(raf);
+  }, [hash, pathname]);
+
+  return null;
+}
+
+function useHomeSection() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [section, setSection] = useState<"about" | "contact" | null>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setSection(null);
+      return;
+    }
+    const nodes = ["about", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el instanceof HTMLElement);
+    if (!nodes.length) return;
+
+    const ratios = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        const about = ratios.get("about") ?? 0;
+        const contact = ratios.get("contact") ?? 0;
+        if (about <= 0 && contact <= 0) setSection(null);
+        else setSection(contact > about ? "contact" : "about");
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.15, 0.4, 0.75, 1] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  return pathname === "/" ? section : null;
+}
+
+function isActive(item: SiteNavItem, pathname: string, homeSection: "about" | "contact" | null) {
+  if (pathname === "/") {
+    if (item.label === "About") return homeSection === "about";
+    if (item.label === "Contact") return homeSection === "contact";
+    return false;
+  }
+  if (item.to === "/") return false;
+  return pathname === item.to || pathname.startsWith(`${item.to}/`);
+}
+
+function NavLink({
+  item,
+  pathname,
+  homeSection,
+}: {
+  item: SiteNavItem;
+  pathname: string;
+  homeSection: "about" | "contact" | null;
+}) {
+  const active = isActive(item, pathname, homeSection);
+  const hash = "hash" in item ? item.hash : undefined;
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (active) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
 
   return (
-    <>
-      <a className="skip" href="#main">
+    <Link
+      ref={ref}
+      to={item.to}
+      hash={hash}
+      aria-current={active ? "page" : undefined}
+      onClick={(event) => {
+        if (event.detail !== 0) event.currentTarget.blur();
+      }}
+      className={cn(
+        "group relative isolate inline-flex items-center px-2 py-2 text-sm font-medium transition sm:px-3 lg:px-4",
+        active ? "text-neutral-950" : "text-neutral-700 hover:text-neutral-950",
+      )}
+    >
+      <MarkerSwipe
+        className={
+          active
+            ? "scale-x-100 opacity-100"
+            : "scale-x-0 opacity-0 transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 group-hover:opacity-70"
+        }
+      />
+      <span className="relative z-10 [text-shadow:0_0_6px_rgba(255,255,255,0.8)]">{item.label}</span>
+    </Link>
+  );
+}
+
+export function Shell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const homeSection = useHomeSection();
+
+  return (
+    <div className="flex min-h-screen flex-col font-sans text-neutral-950">
+      <HashScroller />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-neutral-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
         Skip to content
       </a>
-      <header className="site-header">
-        <Link to="/" className="wordmark" onClick={close}>
-          <span className="wordmark__name">Emily Farmer</span>
-          <span className="wordmark__role">Graphic Designer</span>
-        </Link>
-        <nav className="site-nav" aria-label="Primary">
-          <Link to="/" activeOptions={{ exact: true }} onClick={close}>
-            Work
-          </Link>
-          <Link to="/information" onClick={close}>
-            Information
-          </Link>
-        </nav>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="fullscreen-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className={open ? "nav-icon is-open" : "nav-icon"} />
-        </button>
+      <header className="absolute top-0 right-0 left-0 z-40 pt-6 sm:pt-10">
+        <Container>
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              to="/"
+              aria-label="Emily Farmer home"
+              className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+            >
+              <Logo className="block h-10 w-auto text-neutral-950 md:h-12" />
+              <span className="mt-1 block text-xs text-neutral-600 normal-case">Graphic Designer</span>
+            </Link>
+            <nav aria-label="Primary" className="flex flex-wrap items-center justify-end">
+              {siteNav.map((item) => (
+                <NavLink key={item.label} item={item} pathname={pathname} homeSection={homeSection} />
+              ))}
+            </nav>
+          </div>
+        </Container>
       </header>
-      <div id="fullscreen-menu" className={open ? "fullscreen-menu is-open" : "fullscreen-menu"} hidden={!open}>
-        <nav aria-label="Mobile">
-          <Link to="/" activeOptions={{ exact: true }} onClick={close}>
-            Work
-          </Link>
-          <Link to="/information" onClick={close}>
-            Information
-          </Link>
-        </nav>
-      </div>
-      <div className="site-frame">{children}</div>
-      <footer className="site-footer">
-        <p>Emily Farmer, Graphic Designer</p>
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </footer>
-    </>
+      <main id="main" className="flex-auto pt-28 sm:pt-32">
+        {children}
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

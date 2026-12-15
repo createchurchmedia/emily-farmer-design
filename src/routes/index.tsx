@@ -1,6 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { categories, projects, type Category } from "@/lib/work";
+import { createFileRoute } from "@tanstack/react-router";
+import { Container } from "@/components/container";
+import { FadeIn } from "@/components/fade-in";
+import { Hero } from "@/components/hero-mosaic";
+import { ContactPanel } from "@/components/contact-panel";
+import { NonprofitLogos } from "@/components/nonprofit-logos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,47 +16,42 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: HomePage,
+  component: AboutPage,
 });
 
-function HomePage() {
-  const [filter, setFilter] = useState<Category>("All");
-  const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((project) => project.categories.includes(filter))),
-    [filter],
-  );
-
+function AboutPage() {
   return (
-    <main id="main">
-      <div className="filters" role="toolbar" aria-label="Filter work">
-        {categories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            className={filter === category ? "is-active" : undefined}
-            aria-pressed={filter === category}
-            onClick={() => setFilter(category)}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-      <section className="work-grid" aria-label="Selected work">
-        {visible.map((project) => (
-          <article key={project.slug} className="work-card">
-            <Link to="/work/$slug" params={{ slug: project.slug }}>
-              <span className="work-card__media">
-                <img src={project.image} alt={project.alt} />
+    <>
+      <Hero
+        eyebrow="Graphic Designer"
+        title="Emily Farmer"
+        lead="I'm a graphic designer working in branding, social media, pitch decks, print, and real estate marketing."
+      />
+      <NonprofitLogos />
+      <Container id="about" className="mt-24 scroll-mt-24 sm:mt-32 lg:mt-40">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <FadeIn className="max-w-xl lg:max-w-none lg:pr-4">
+            <h2>
+              <span className="mb-6 block font-display text-sm font-semibold tracking-wider text-neutral-500 uppercase">
+                About
               </span>
-              <h2>{project.title}</h2>
-              <p>
-                {project.description}
-                <span className="work-card__tag">{project.categories.join(", ")}</span>
-              </p>
-            </Link>
-          </article>
-        ))}
-      </section>
-    </main>
+              <span className="block font-display text-4xl font-medium tracking-tight text-balance text-neutral-950 sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+                Emily Farmer
+              </span>
+            </h2>
+          </FadeIn>
+          <FadeIn scaleIn className="mx-auto w-full max-w-[460px] lg:mx-0 lg:ml-auto lg:justify-self-end">
+            <img
+              src="/about/emily-farmer.webp"
+              width={460}
+              height={558}
+              alt="Emily Farmer, graphic designer"
+              className="h-auto w-full rounded-3xl object-cover"
+            />
+          </FadeIn>
+        </div>
+      </Container>
+      <ContactPanel />
+    </>
   );
 }

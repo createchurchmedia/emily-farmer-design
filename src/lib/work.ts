@@ -128,12 +128,3 @@ export const projects: Project[] = [
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
-
-export function neighbors(slug: string) {
-  const index = projects.findIndex((project) => project.slug === slug);
-  if (index < 0) return { prev: undefined, next: undefined };
-  return {
-    prev: projects[(index - 1 + projects.length) % projects.length],
-    next: projects[(index + 1) % projects.length],
-  };
-}
