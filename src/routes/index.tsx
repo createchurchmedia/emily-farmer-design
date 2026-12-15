@@ -25,6 +25,7 @@ function AboutPage() {
       <Hero
         eyebrow="Graphic Designer"
         title="Emily Farmer"
+        tagline="Experienced, professional graphic designer based in Indianapolis, Indiana."
         lead="I'm a graphic designer working in branding, social media, pitch decks, print, and real estate marketing."
       />
       <NonprofitLogos />

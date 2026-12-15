@@ -90,7 +90,17 @@ export function HeroMosaicBackground() {
   );
 }
 
-export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+export function Hero({
+  eyebrow,
+  title,
+  tagline,
+  lead,
+}: {
+  eyebrow: string;
+  title: string;
+  tagline?: string;
+  lead: string;
+}) {
   return (
     <div className="relative isolate overflow-hidden">
       <div className="hidden md:block">
@@ -109,7 +119,8 @@ export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string;
           >
             {title}
           </h1>
-          <p className={cn("mt-6 max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{lead}</p>
+          {tagline ? <p className={cn("mt-6 max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{tagline}</p> : null}
+          <p className={cn(tagline ? "mt-4" : "mt-6", "max-w-2xl text-xl text-neutral-600", HERO_GLOW)}>{lead}</p>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-3 md:hidden">
           {TILES.slice(0, 6).map((src, i) => (

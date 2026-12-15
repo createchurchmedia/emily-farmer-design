@@ -12,6 +12,9 @@ export function ContactPanel() {
               <h2 className="font-display text-3xl font-medium tracking-tight text-balance text-white sm:text-4xl">
                 Contact Emily.
               </h2>
+              <p className="mt-6 max-w-sm font-sans text-base font-normal leading-relaxed text-neutral-300">
+                Experienced, professional graphic designer based in Indianapolis, Indiana.
+              </p>
               <div className="mt-10">
                 <a
                   href={`mailto:${EMAIL}`}

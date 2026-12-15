@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ContactPanel } from "@/components/contact-panel";
 import { Hero } from "@/components/hero-mosaic";
 import { PortfolioGallery } from "@/components/portfolio-gallery";
 
@@ -25,6 +26,7 @@ function PortfolioPage() {
         lead="Branding, social media, pitch decks, print and signage, and real estate marketing."
       />
       <PortfolioGallery />
+      <ContactPanel />
     </>
   );
 }

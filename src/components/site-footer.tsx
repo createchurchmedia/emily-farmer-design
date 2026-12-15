@@ -22,9 +22,6 @@ export function SiteFooter() {
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-3">
         <div>
           <Logo className="block h-[50px] w-auto text-neutral-950" />
-          <p className="mt-6 max-w-sm font-sans text-base font-normal leading-relaxed text-[#525252]">
-            Experienced, professional graphic designer based in Indianapolis, Indiana.
-          </p>
         </div>
 
         <nav aria-label="Footer">
